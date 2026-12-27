@@ -36,11 +36,11 @@ const projects = [
     title: "Customer Churn Prediction",
     type: "Machine learning",
     desc: "I built a scoring app that uses customer attributes and synthetic support notes. The notes come from the same account fields, so they don’t supply independent customer history.",
-    result: "The app validates records, estimates churn risk and explains the factors behind each prediction. SQL queries estimate how much revenue is exposed.",
+    result: "For the highest-risk 141 accounts, each structured model identified 107 churners. Adding synthetic notes reduced that count to 106.",
     tech: "Python, SQL, Sentence-BERT, logistic regression, XGBoost, SHAP, Streamlit",
     link: "https://github.com/efazHossain/multimodal-risk-detection",
-    evidence: "sql/revenue_at_risk.sql",
-    label: "View the SQL"
+    evidence: "reports/model_evaluation.csv",
+    label: "Compare the models"
   }
 ];
 
@@ -92,6 +92,7 @@ function ProjectCard({ project }) {
         View repository
       </a>
       <a className="inline-block px-4 py-2 text-cyan-200 underline" href={project.link + "/blob/main/" + project.evidence}>{project.label}</a>
+      {project.retail && <a href={project.link + "/tree/main/powerbi"} className="inline-block py-2 text-cyan-200 underline">Power BI project</a>}
     </div>
   );
 }
